@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+*.json
+*.jsonl
+*.csv
+*.txt
+!requirements.txt
+*.xlsx
+*.pdf
+*.zip
+*.html
+!workbench.html
+private/

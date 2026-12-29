@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Lee County · Buyer research</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123330;background:#f4f5f0;font:15px/1.48 system-ui,sans-serif}
+header{background:#113b36;color:#fff;padding:17px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:.13em;font-size:12px;color:#ade6cd}.logo strong{color:white}
+main{max-width:1540px;margin:auto;padding:22px 4vw 58px}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;margin:0}
+h1{font-size:clamp(35px,4vw,56px);letter-spacing:-.035em}h2{font-size:clamp(26px,2.4vw,36px)}h3{font-size:17px;margin:0 0 10px}p{margin:6px 0 12px}small,.muted{font-size:13px;color:#526961}
+.flex,.line,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.line{justify-content:space-between}.tools{margin:8px 0}
+button,select,input,textarea{font:inherit;border:1px solid #c4d3cb;border-radius:7px;padding:9px 11px;min-width:0;max-width:100%;background:white;color:inherit}
+button,summary{cursor:pointer;font-weight:600}button{font-size:13px}button:hover,button.selected{background:#e0f1e7;color:#064837;border-color:#70a78d}
+button.primary{background:#05694e;color:white;border-color:#05694e}button.primary:hover{background:#08483c}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #d0a139}
+header button{background:#245049;color:white;border-color:#567771}a{color:#00664e;text-underline-offset:3px}input,textarea{width:100%}textarea{resize:vertical}
+label{display:block;font-size:13px;font-weight:600}label input,label textarea,label select{margin-top:4px;font-size:15px;font-weight:400}
+label:has([type=checkbox]){display:flex;align-items:center;gap:7px}input[type=checkbox]{width:17px;height:17px;accent-color:#00684e;margin:0}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#d8e0da;border-radius:12px;border:1px solid #d8e0da;overflow:hidden;margin:18px 0}
+#stats button{border:0;text-align:left;padding:14px 20px;border-radius:0;font-size:13px;font-weight:500}
+#stats b{display:block;font:33px/1.2 Georgia;color:#065440}
+.panel{border:1px solid #d7dfd8;background:white;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(295px,32%) minmax(0,1fr);gap:18px;align-items:start}
+.find{padding:14px;border-bottom:1px solid #dae5df}.find select{font-size:13px;flex:1;padding:7px}.find input{background:#f6f8f5}
+#list{max-height:67vh;overflow:auto}#list button{text-align:left;width:100%;border-radius:0;border:0;border-left:4px solid transparent;padding:14px;border-bottom:1px solid #edf0ea}
+#list button.selected{border-left-color:#067859}#list button b{font-size:14px;font-weight:650}#list button small{display:block;font-weight:400;margin-top:4px;font-size:12px}
+#detail{padding:22px}.tag{background:#edf2ee;color:#31554c;padding:4px 9px;font-size:12px;border-radius:20px;font-weight:600}
+.amber{background:#fcf0d8;color:#774906}.good{background:#deefe5;color:#036345}
+nav{display:flex;gap:16px;border-bottom:1px solid #dce6de;margin:15px 0;flex-wrap:wrap}
+nav button{border:0;border-bottom:3px solid transparent;padding:10px 0;border-radius:0;font-size:14px}nav button.selected{background:white;border-color:#006849}
+details{margin:13px 0;border:1px solid #dae3dd;border-radius:8px;padding:13px}summary{font-size:14px}
+.box{padding:14px;background:#f5f7f3;border-radius:9px;margin:12px 0}.box .line{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}.tiny{font-size:12px;padding:5px 8px}
+.notice{background:#fff1d4;padding:12px 15px;border-radius:8px;margin:12px 0;color:#6f4608}.sub{color:#567068;margin:8px 0 0}
+pre{white-space:pre-wrap;max-height:215px;overflow:auto;font-size:12px}#status{font-size:12px;color:#c8e6dc}
+dialog{max-width:min(690px,94vw);width:100%;border:0;padding:23px;border-radius:15px;color:inherit;max-height:90vh}dialog::backdrop{background:#07292577}
+#flash{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);max-width:90%;background:#173f36;color:white;border-radius:10px;padding:11px 18px;z-index:8}
+#flash:empty,[hidden]{display:none!important}footer{margin-top:22px}.caps{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#39685c}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#list{max-height:240px}.grid{grid-template-columns:1fr}#stats{grid-template-columns:1fr 1fr}#stats button{padding:10px 12px}#detail{padding:15px}nav{gap:10px}#stats b{font-size:28px}main{padding:18px 3vw}input,textarea{font-size:16px}.tools{gap:6px}}
+</style></head><body>
+<header><div class="logo"><strong>LEE COUNTY</strong> &nbsp; / &nbsp; PRIVATE BUYER DESK</div><div class="flex"><span id="status"></span><button id="backup">Save backup</button><button id="restore">Restore</button></div></header>
+<main>
+<div class="line"><div><h1>Buyer research</h1><p id="summary" class="sub"></p></div><div class="tools"><button id="template">Research template</button><button id="import" class="primary">Import results</button><button id="export">Export files</button></div></div>
+<div id="stats"></div>
+<div id="warning"></div>
+<div class="layout">
+<aside class="panel"><div class="find"><input id="search" type="search" aria-label="Search buyers" placeholder="Name, case, phone or email">
+<div class="tools"><select id="filter" aria-label="Stage"><option value="all">All buyers</option><option value="open">Needs research</option><option value="phone">Has phone</option><option value="email">Has email</option><option value="ready">Email ready</option><option value="hold">Held or contacted</option><option value="one">One purchase</option><option value="two">Two purchases</option></select>
+<select id="city" aria-label="Sale city"><option value="">All cities</option></select></div><small id="count"></small></div><div id="list"></div></aside>
+<section id="detail" class="panel"></section>
+</div>
+<footer class="muted">Private working file · The counts reflect sampled sales only. Buyer names come from county ownership matches. Check the deed for the grantee. Browser storage is specific to this device and file location. Use Save backup before moving files. No automated communication or background searches.</footer>
+</main>
+<dialog id="modal"><div class="line"><h2 id="title"></h2><button id="close">Close</button></div><div id="body"></div></dialog>
+<div id="flash" role="status"></div>
+<script>
+'use strict';
+const seed=/*PRIVATE_DATA*/null;
+if(!seed){document.querySelector('main').textContent='Run build.py with your local data to create a private working copy.';throw Error('No dataset embedded')}
+const $=id=>document.getElementById(id), buyers=seed.buyers, byId=new Map(buyers.map(b=>[b.id,b]));
+const escapeHTML=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const esc=escapeHTML, lower=s=>String(s??'').trim().toLowerCase();
+const link=(uri,label)=>/^https?:\/\//i.test(uri)?'<a rel="noopener noreferrer" target="_blank" href="'+esc(uri)+'">'+esc(label)+'</a>':esc(label);
+const opts=(values,choice)=>values.map(x=>'<option '+(x===choice?'selected':'')+'>'+esc(x)+'</option>').join('');
+const key='lee-review-v1-'+seed.key;
+const empty=()=>({version:1,key:seed.key,people:{},imports:[],blocked:[]});
+let state=empty(),storage=true,active=buyers[0].id,tab='Research',timer;
+function valid(s){
+ if(s?.key!==seed.key||s.version!==1||!s.people||!Array.isArray(s.imports)||!Array.isArray(s.blocked))return false;
+ return Object.entries(s.people).every(([id,p])=>byId.has(id)&&Array.isArray(p.contacts)&&p.contacts.every(c=>['Email','Phone'].includes(c.kind)&&typeof c.value==='string'))&&s.imports.every(i=>i&&typeof i.file==='string'&&(!i.ref||byId.has(i.ref))&&i.raw&&typeof i.raw==='object');
+}
+try{const cached=localStorage.getItem(key);if(cached){const obj=JSON.parse(cached);if(!valid(obj))throw Error();state=obj}}catch{storage=false}
+function notify(s){$('flash').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('flash').textContent='',4800)}
+function save(){
+ if(storage)try{localStorage.setItem(key,JSON.stringify(state))}catch{storage=false}
+ $('status').textContent=storage?'Saved on this device':'Session only · save a backup';
+}
+const person=id=>state.people[id]??={contacts:[],notes:'',policy:'Research',identity:false,history:false,first:'',subject:'',body:''};
+const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(lower(s))))).map(v=>v.toString(16).padStart(2,'0')).join('');
+const prior=new Set();
+async function checkPrior(){
+ for(const p of Object.values(state.people))for(const c of p.contacts){
+  if(c.kind!=='Email')continue;
+  let s=lower(c.value);
+  if(crypto.subtle&&seed.prior.includes(await hash(s)))prior.add(s)
+ }
+}
+const normalize=(kind,s)=>kind==='Email'?lower(s):String(s).replace(/[^a-zA-Z0-9+]/g,'').toLowerCase();
+function add(id,kind,value,source='',label=''){
+ const p=person(id);value=String(value).trim();if(!value)return;
+ if(kind==='Email'&&['Already contacted','Do not contact'].includes(p.policy))state.blocked.push(lower(value));
+ const token=normalize(kind,value)||value;
+ let c=p.contacts.find(c=>c.kind===kind&&(normalize(kind,c.value)||c.value)===token);
+ if(!c){c={kind,value,source:'',label:'',status:'Unreviewed'};p.contacts.push(c);p.history=false}
+ for(const [field,val]of [['source',source],['label',label]]){
+  if(val&&!c[field].split('\n').includes(val))c[field]=[c[field],val].filter(Boolean).join('\n')
+ }
+}
+function conflicts(id,c){
+ const email=lower(c.value);
+ if(!crypto.subtle&&seed.prior.length)return 'Open locally in a modern browser to check the exclusion list';
+ if(prior.has(email)||state.blocked.includes(email))return 'Previously contacted or suppressed';
+ for(const [ref,p]of Object.entries(state.people)){
+  if(ref!==id&&p.contacts.some(v=>v.kind==='Email'&&lower(v.value)===email&&v.status!=='Wrong match'))return 'Shared across records'
+ }
+ return ''
+}
+const held=p=>['Do not contact','Already contacted','Hold'].includes(p.policy);
+function approval(id){
+ const p=person(id),c=p.contacts.find(v=>v.kind==='Email'&&v.status==='Primary');
+ if(held(p))return p.policy;
+ if(!c)return 'Select one primary email';
+ if(!/^[^\s<>@,;]+@[^\s<>@,;]+\.[^\s<>@,;]+$/.test(c.value))return 'Check email format';
+ if(!c.source.trim())return 'Record the email source';
+ if(!p.identity)return 'Confirm identity';
+ if(!p.history)return 'Review contact history and opt-outs';
+ return conflicts(id,c)
+}
+function compare(id){
+ const p=person(id),b=byId.get(id),cape=b.sales.some(s=>s.city==='CAPE CORAL');
+ const first=p.first.trim();
+ const campaign=seed.campaign||{};
+ const subject=p.subject.trim()||campaign.subject||'Lee County research';
+ const intro=(cape?campaign.cape:campaign.other)||'Here is the attached report for your review.';
+ const body=p.body.trim()||('Hi'+(first?' '+first:'')+',\n\n'+intro+(campaign.body||''));
+ return {subject,body}
+}
+function download(file,blob){
+ const a=document.createElement('a');a.download=file;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function csv(file,rows){
+ const clean=v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+ download(file+'.csv',new Blob(['\ufeff'+rows.map(row=>row.map(clean).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+}
+function pdf(){download(seed.filename,new Blob([Uint8Array.from(atob(seed.report),x=>x.charCodeAt(0))],{type:'application/pdf'}))}
+function jsonFile(filename,v){download(filename+'.json',new Blob([JSON.stringify(v,null,2)],{type:'application/json'}))}
+function modal(title,body){$('title').textContent=title;$('body').innerHTML=body;if(!$('modal').open)$('modal').showModal()}
+$('close').onclick=()=>$('modal').close();
+$('backup').onclick=()=>jsonFile('Lee-private-'+new Date().toISOString().slice(0,10),state);
+function pick(accept,handle){
+ const f=document.createElement('input');f.type='file';f.accept=accept;
+ f.onchange=async()=>{if(!f.files.length)return;try{await handle(f.files[0])}catch(e){modal('Could not import','<p>'+esc(e.message)+'</p>')}};f.click()
+}
+$('restore').onclick=()=>pick('.json',async file=>{
+ const obj=JSON.parse(await file.text());if(!valid(obj))throw Error('Choose a backup for this exact buyer list.');
+ if(confirm('Replace current edits with this backup? A copy of current edits will download first.')){
+  $('backup').click();state=obj;await checkPrior();save();render()
+ }
+});
+$('template').onclick=()=>csv('Lee-research-template',[['Reference','Name','Instrument','Source','Email','Phone','Label','Notes'],...buyers.map(b=>[b.id,b.name,b.sales[0].instrument,'','','','',''])]);
+function delimited(text,sep){
+ let rows=[],row=[],part='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(ch==='"'){
+   if(quoted&&text[i+1]==='"'){part+='"';i++}
+   else if(quoted||!part)quoted=!quoted;
+   else part+=ch
+  }else if(!quoted&&ch===sep){row.push(part);part=''}
+  else if(!quoted&&(ch==='\r'||ch==='\n')){
+   if(ch==='\r'&&text[i+1]==='\n')i++;
+   rows.push([...row,part]);row=[];part=''
+  }else part+=ch
+ }
+ if(quoted)throw Error('Unclosed quote in file.');
+ if(row.length||part)rows.push([...row,part]);
+ const keys=(rows.shift()||[]).map(k=>k.trim());
+ if(!keys.length||keys.some(k=>!k)||new Set(keys.map(lower)).size!==keys.length)throw Error('Use distinct, nonempty column headers.');
+ return rows.filter(r=>r.some(Boolean)).map((r,i)=>{
+  if(r.length!==keys.length)throw Error('Check column count at record '+(i+1));
+  return Object.fromEntries(keys.map((k,j)=>[k,r[j]]))
+ })
+}
+function parse(text){
+ text=text.replace(/^\uFEFF/,'').trimStart();
+ if(/^[\[{]/.test(text)){
+  let o;
+  try{o=JSON.parse(text)}catch{o=text.split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x))}
+  let rows=Array.isArray(o)?o:['results','items','data','records'].map(x=>o[x]).find(Array.isArray)||[o];
+  if(!rows.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw Error('Expected records with named fields.');
+  return rows
+ }
+ const line=text.split(/\r?\n/)[0];
+ return delimited(text,line.includes('\t')?'\t':line.includes(',')?',':';')
+}
+const cleanKey=k=>lower(k).replace(/[^a-z0-9]/g,'');
+const val=(obj,keys)=>String(Object.entries(obj).find(([k,v])=>keys.includes(cleanKey(k))&&typeof v!=='object'&&String(v).trim())?.[1]??'').trim();
+const refKeys=['reference','ref','buyerid','buyerref','recordid'];
+function getRef(row){
+ const ref=String(row.Reference||val(row,refKeys)).trim().toUpperCase(),ins=val(row,['instrument','recordedinstrument','instrumentnumber']),cs=val(row,['case','salecase']);
+ const candidates=buyers.filter(b=>(!ref||b.id===ref)&&b.sales.some(s=>(!ins||s.instrument===ins)&&(!cs||s.case===cs)));
+ return (ref||ins||cs)&&candidates.length===1?candidates[0].id:''
+}
+function routes(row,custom={}){
+ const result=[];
+ const get=(o,h)=>h&&o[h]!=null&&typeof o[h]!=='object'?String(o[h]):'';
+ function append(kind,v,source,label){
+  if(typeof v==='object'||v==null)return;
+  for(let s of String(v).split(/(?:\r?\n|\||,(?=\s*[+\d(\w])|;(?!ext=))/i)){
+   s=s.trim().replace(/^'(?=\+)/,'').replace(/^(mailto|tel|sms):/i,'');
+   if(s)result.push({kind,value:s,source,label})
+  }
+ }
+ function walk(node,source='',context='',inherited=''){
+  if(!node||typeof node!=='object')return;
+  if(Array.isArray(node)){for(const v of node){if(typeof v==='object')walk(v,source,context,inherited);else if(inherited)append(inherited,v,source,context)}return}
+  const src=get(node,custom.source)||val(node,['source','sourceurl','url','website','emailsource','link','profileurl'])||node.refs?.[0]?.url||source;
+  const label=val(node,['label','via','evidence','category','description'])||context;
+  const kind=val(node,['type','kind','contacttype','channel','method']);
+  for(const [k,v]of Object.entries(node)){
+   const f=cleanKey(k);
+   const mode=k===custom.email?'Email':k===custom.phone?'Phone':
+    /^(?:work|personal|business|publicbusiness|primary|secondary|other|office|home)?emails?(?:address|es)?\d*$/.test(f)?'Email':
+    /^(?:work|personal|business|office|other|primary|secondary|home|direct|mobile|cell|main)?(?:phones?|telephone|tel|mobiles?|cell|whatsapp|fax|numbers?)(?:numbers?)?\d*$/.test(f)?'Phone':
+    ['contact','value','address','number'].includes(f)?(/mail/i.test(kind)?'Email':/phone|mobile|tel|cell|sms|fax|whatsapp/i.test(kind)?'Phone':inherited):'';
+   if(v&&typeof v==='object')walk(v,src,label||k,mode||inherited);
+   else if(mode)append(mode,v,String(src),label||kind||k)
+  }
+ }
+ walk(row);return result
+}
+function attach(i,ref){
+ i.ref=ref;
+ for(const c of i.items)add(ref,c.kind,c.value,c.source,c.label)
+}
+function importRows(records,file){
+ if(!records.length)throw Error('Empty input.');
+ const keys=[...new Set(records.flatMap(x=>Object.keys(x)))];
+ const choose='<option value="">Auto-detect</option>'+keys.map(x=>'<option>'+esc(x)+'</option>').join('');
+ modal('Review import','<p>'+esc(file)+' · '+records.length+' rows. Match by reference, instrument or sale case. Name-only records wait for your review.</p><div class="grid">'+['ref','email','phone','source'].map((k,i)=>'<label>'+['Buyer reference','Email column','Phone column','Source column'][i]+'<select id="map'+k+'">'+choose+'</select></label>').join('')+'</div><p class="muted">Auto-detection also reads extra phone and email columns. Original records stay in the backup.</p><div id="sample"></div><button class="primary" id="apply">Import rows</button>');
+ let fresh;
+ function preview(){
+  const mapping=Object.fromEntries(['ref','email','phone','source'].map(k=>[k,$('map'+k).value]));
+  let used=new Set(state.imports.map(i=>JSON.stringify(i.raw)));
+  fresh=[];
+  for(const raw of records){
+   const signature=JSON.stringify(raw);if(used.has(signature))continue;
+   used.add(signature);
+   const ref=mapping.ref?getRef({...raw,Reference:raw[mapping.ref]}):getRef(raw);
+   fresh.push({raw,file,ref:byId.has(ref)?ref:'',items:routes(raw,mapping)})
+  }
+  $('sample').innerHTML='<p><b>'+fresh.filter(i=>i.ref).length+' matched · '+fresh.filter(i=>!i.ref).length+' unassigned · '+(records.length-fresh.length)+' exact repeats</b></p><p>'+fresh.reduce((n,i)=>n+i.items.length,0)+' contact values before merging</p><pre>'+esc(JSON.stringify(fresh[0]||{},null,2))+'</pre>';
+  $('apply').disabled=!fresh.length
+ }
+ $('body').querySelectorAll('select').forEach(x=>x.onchange=preview);preview();
+ $('apply').onclick=async()=>{
+  $('apply').disabled=true;
+  for(const item of fresh){state.imports.push(item);if(item.ref)attach(item,item.ref)}
+  await checkPrior();save();$('modal').close();render();notify('Import complete. New contacts await review.')
+ }
+}
+$('import').onclick=()=>modal('Import results','<p>Use Scrapy JSON, JSON Lines, Creator Finder CSV or JSON, or tab-separated text. Convert Excel with the included convert.py. Keep the reference column from the template for automatic matching.</p><button id="choose" class="primary">Choose results file</button><p style="margin-top:16px">Or paste a table or JSON below.</p><textarea aria-label="Paste results" id="pasted" rows="6"></textarea><button id="paste">Review pasted data</button><p class="muted" id="error"></p>');
+$('body').addEventListener('click',e=>{
+ if(e.target.id==='choose')pick('.csv,.json,.jsonl,.jl,.tsv,.txt,.ndjson',async f=>importRows(parse(await f.text()),f.name));
+ if(e.target.id==='paste')try{importRows(parse($('pasted').value),'Pasted table')}catch(err){$('error').textContent=err.message}
+});
+function unassigned(){
+ const pending=state.imports.filter(i=>!i.ref);
+ modal('Unassigned results','<p>Select the matching record only after comparing the source. For unrecognized fields, add the contact manually from the original row.</p>'+pending.slice(0,30).map(i=>'<details><summary>'+esc(i.file)+' · '+esc(val(i.raw,['name','fullname','buyer','reference'])||'No name')+' · '+i.items.length+' values</summary><pre>'+esc(JSON.stringify(i.raw,null,2))+'</pre><select aria-label="Select buyer"><option value="">Choose buyer</option>'+buyers.map(b=>'<option value="'+b.id+'">'+b.id+' · '+esc(b.name)+'</option>').join('')+'</select> <button data-assign="'+state.imports.indexOf(i)+'">Assign</button></details>').join('')+(pending.length>30?'<p>Showing the first 30 unassigned rows.</p>':''));
+ $('body').querySelectorAll('[data-assign]').forEach(btn=>btn.onclick=async()=>{
+  const ref=btn.previousElementSibling.value;if(!byId.has(ref))return;
+  attach(state.imports[+btn.dataset.assign],ref);await checkPrior();save();render();unassigned()
+ })
+}
+function exportDialog(){
+ const ready=buyers.filter(b=>!approval(b.id));
+ modal('Export files','<p>Only reviewed primary addresses enter the email file. Attach the PDF yourself when preparing your mail merge. No email leaves this page.</p><div class="tools"><button class="primary" id="merge" '+(!ready.length?'disabled':'')+'>Email CSV · '+ready.length+'</button><button id="getpdf">Download report</button></div><h3>Private research</h3><div class="tools"><button id="all">Full roster</button><button id="allroutes">All contacts</button><button id="raw">Original imports</button><button id="messages">All message templates</button></div><p class="muted">Original imports include unassigned records. Backups preserve all private notes, sources and review choices.</p>');
+ $('getpdf').onclick=pdf;
+ $('merge').onclick=()=>csv('reviewed-email',[['Reference','Email','Subject','Body','Attach manually'],...ready.map(b=>[b.id,person(b.id).contacts.find(c=>c.kind==='Email'&&c.status==='Primary').value,compare(b.id).subject,compare(b.id).body,seed.filename])]);
+ $('all').onclick=()=>csv('private-roster',[['Reference','Name','Observed sales','Case numbers','Instruments','Review','Notes','Emails','Phones'],...buyers.map(b=>{
+  let p=person(b.id);return [b.id,b.name,b.count,b.sales.map(s=>s.case).join(' | '),b.sales.map(s=>s.instrument).join(' | '),approval(b.id)||'Ready',p.notes,...['Email','Phone'].map(k=>p.contacts.filter(c=>c.kind===k).map(c=>c.value).join(' | '))]
+ })]);
+ $('allroutes').onclick=()=>csv('private-contacts',[['Reference','Name','Type','Contact','Source','Label','Contact review','Buyer review'],...buyers.flatMap(b=>person(b.id).contacts.map(c=>[b.id,b.name,c.kind,c.value,c.source,c.label,c.status,approval(b.id)||'Ready']))]);
+ $('raw').onclick=()=>jsonFile('raw-results',state.imports.map(i=>i.raw));
+ $('messages').onclick=()=>csv('templates-only',[['Reference','Subject','Body','Attach manually'],...buyers.map(b=>[b.id,compare(b.id).subject,compare(b.id).body,seed.filename])])
+}
+$('export').onclick=exportDialog;
+function nudge(){save();sidebar()}
+const includesKind=(id,k)=>person(id).contacts.some(c=>c.kind===k);
+function sidebar(){
+ const city=$('city').value,find=lower($('search').value),filter=$('filter').value;
+ const view=buyers.filter(b=>{
+  const p=person(b.id);
+  if(city&&!b.sales.some(s=>s.city===city))return false;
+  if(find&&!lower(JSON.stringify([b,p])).includes(find))return false;
+  return {all:true,one:b.count===1,two:b.count===2,open:!held(p)&&!!approval(b.id),ready:!approval(b.id),phone:includesKind(b.id,'Phone'),email:includesKind(b.id,'Email'),hold:held(p)}[filter]
+ });
+ $('stats').innerHTML=[['all',buyers.length,'Buyers'],['phone',buyers.filter(b=>includesKind(b.id,'Phone')).length,'With phone'],['email',buyers.filter(b=>includesKind(b.id,'Email')).length,'With email'],['ready',buyers.filter(b=>!approval(b.id)).length,'Email ready']].map(([f,n,label])=>'<button data-filter="'+f+'" class="'+(filter===f?'selected':'')+'"><b>'+n+'</b>'+label+'</button>').join('');
+ $('count').textContent=view.length+' in this view';
+ $('list').innerHTML=view.map(b=>'<button data-id="'+b.id+'" class="'+(active===b.id?'selected':'')+'"><span class="line"><b>'+esc(b.name)+'</b><span class="tag">'+b.id+'</span></span><small>'+esc(b.sales[0].city)+' · '+b.count+' sale'+(b.count>1?'s':'')+' · '+(held(person(b.id))?person(b.id).policy:!approval(b.id)?'Ready':person(b.id).contacts.length+' contacts')+'</small></button>').join('')||'<p class="box">No matching buyers.</p>';
+ let missing=state.imports.filter(i=>!i.ref).length;
+ $('warning').innerHTML=(missing?'<div class="notice">'+missing+' rows need a buyer. <button id="pending">Resolve matches</button></div>':'')+(!storage?'<p class="notice">Browser storage unavailable. Save a backup before closing.</p>':'');
+ if(missing)$('pending').onclick=unassigned;
+ return view
+}
+function filterChange(){
+ const view=sidebar();
+ if(!view.some(b=>b.id===active))active=view[0]?.id||'';
+ $('list').scrollTop=0;render()
+}
+$('stats').onclick=e=>{let btn=e.target.closest('button');if(btn){$('filter').value=btn.dataset.filter;$('search').value='';$('city').value='';filterChange()}};
+$('list').onclick=e=>{const btn=e.target.closest('button');if(btn){active=btn.dataset.id;render();if(innerWidth<=850)$('detail').scrollIntoView({block:'start'})}};
+for(let k of ['filter','city','search'])$(k).oninput=filterChange;
+$('city').innerHTML+=[...new Set(buyers.flatMap(b=>b.sales.map(s=>s.city)))].sort().map(x=>'<option>'+esc(x)+'</option>').join('');
+$('summary').textContent=buyers.reduce((n,b)=>n+b.count,0)+' observed sales · One or two per name · Lee County, Florida';
+const clerk='https://or.leeclerk.org/LandMarkWeb/';
+function sales(b,p){
+ return '<p>Start with the recorded instrument. Confirm the grantee and a second identifier before using a contact.</p>'+
+ b.sales.map(s=>'<div class="box"><div class="line"><b>'+esc(s.site)+'</b><small>'+esc(s.date)+'</small></div><div>'+esc(s.spelling)+'</div><div class="tools"><b>Instrument '+esc(s.instrument)+'</b> <button class="tiny" data-copy="'+esc(s.instrument)+'">Copy number</button>'+link(clerk,'Open clerk records')+'</div><div class="muted">Case '+esc(s.case)+' · Folio '+esc(s.folio)+'<br>Auction parcel '+esc(s.parcel)+' · Roll STRAP '+esc(s.strap)+'</div><p class="tools">'+link(s.auction,'Sale result')+' · '+link(s.county,'County parcel')+' · '+link(s.layer,'County sale data')+'</p></div>').join('')+
+ '<p class="tools">'+link('https://search.sunbiz.org/Inquiry/CorporationSearch/ByName','Florida business search')+' · '+link('https://www.myfloridalicense.com/wl11.asp','Check professional license')+'</p>'+
+ (b.license?'<p class="notice">Possible license '+esc(b.license)+' · Verify against the original record.</p>':'')+
+ '<label>Research notes<textarea data-field="notes" rows="4" placeholder="Source, supporting evidence, open questions">'+esc(p.notes)+'</textarea></label><div class="tools"><button data-tab="Contacts" class="primary">Review contacts</button><button data-copy="'+esc(b.name)+'">Copy roll name</button></div>'
+}
+function contacts(b,p){
+ const original=state.imports.filter(i=>i.ref===b.id);
+ return '<p class="muted">Keep every result with its source. A phone or email can be recorded even when its owner is uncertain.</p>'+
+ p.contacts.map((c,i)=>'<div class="box" data-idx="'+i+'"><div class="line"><b>'+c.kind+'</b><button data-remove="'+i+'" class="tiny">Remove</button></div><div class="grid"><label>Value<input data-contact="value" value="'+esc(c.value)+'"></label><label>Review<select data-contact="status">'+opts(c.kind==='Email'?['Unreviewed','Primary','Verified','Wrong match','Do not use']:['Unreviewed','Verified','Office','Wrong match','Do not use'],c.status)+'</select></label><label>Source<textarea data-contact="source" rows="2">'+esc(c.source)+'</textarea></label><label>Label or evidence<textarea data-contact="label" rows="2">'+esc(c.label)+'</textarea></label></div><div class="tools"><button data-copy="'+esc(c.value)+'">Copy</button>'+c.source.split('\n').filter(u=>/^https?:\/\//i.test(u)).map((u,j)=>link(u,'Source '+(j+1))).join(' ')+
+ (c.kind==='Phone'&&['Verified','Office'].includes(c.status)&&!held(p)&&/^\+?[0-9 ()\-.]{7,24}$/.test(c.value)?'<a href="tel:'+c.value.replace(/[^+0-9]/g,'')+'">Open dialer</a>':'')+'</div></div>').join('')+
+ '<div class="tools"><button id="extract">Paste page text</button><button id="rowimport">Import a file</button></div>'+
+ '<form id="add" class="box"><h3>Add a result</h3><div class="grid"><label>Type<select id="kind">'+opts(['Email','Phone'],'Email')+'</select></label><label>Value<input id="value" required></label><label>Source<input id="src" placeholder="URL or record"></label><label>Label<input id="label" placeholder="Office, direct, alternate…"></label></div><div class="tools"><button type="submit" class="primary">Add contact</button></div></form>'+
+ (original.length?'<details><summary>Original results · '+original.length+'</summary>'+original.map(i=>'<p>'+esc(i.file)+'</p><pre>'+esc(JSON.stringify(i.raw,null,2))+'</pre>').join('')+'</details>':'')+
+ '<label><input type="checkbox" data-field="identity" '+(p.identity?'checked':'')+'>I confirmed the grantee and matched this contact.</label><p></p><label><input type="checkbox" data-field="history" '+(p.history?'checked':'')+'>I checked prior outreach and opt-outs for the selected address.</label><div class="tools"><button data-tab="Report email">Review report email</button></div>'
+}
+function message(b,p){
+ const m=compare(b.id),ready=!approval(b.id),c=p.contacts.find(c=>c.status==='Primary'&&c.kind==='Email');
+ return '<p class="muted">Local text only. No connection to email. Attach the report separately. Check status and your signature before use.</p><div class="box"><b>'+esc(seed.filename)+'</b><div class="tools"><button id="pdf">Download one-page PDF</button></div></div>'+
+ (ready?'<p class="tag good">'+esc(c.value)+'</p>':'<p class="notice">'+esc(approval(b.id))+' · Preview only</p>')+
+ '<label>Greeting name<input data-field="first" value="'+esc(p.first)+'" placeholder="Optional · leave blank for Hi,"></label><p></p><label>Subject<input data-field="subject" value="'+esc(m.subject)+'"></label><p></p><label>Message<textarea id="copytext" data-field="body" rows="15">'+esc(m.body)+'</textarea></label><div class="tools"><button id="copymsg">Copy message</button><button id="reset">Reset message</button></div><small>Changing the greeting updates the default text. Custom edits stay until reset.</small>'
+}
+async function copy(text){
+ try{await navigator.clipboard.writeText(text);notify('Copied')}catch{prompt('Copy this text',text)}
+}
+function render(){
+ sidebar();let b=byId.get(active),el=$('detail');
+ if(!b){el.innerHTML='<h3>No buyers in this view</h3><p>Change the filters or import your research results.</p>';return}
+ let p=person(active);
+ el.innerHTML='<div class="line"><span class="caps">'+b.id+' · '+b.count+' observed sale'+(b.count===1?'':'s')+'</span><select id="policy" aria-label="Contact status">'+opts(['Research','Hold','Already contacted','Do not contact'],p.policy)+'</select></div><h2>'+esc(b.name)+'</h2><p class="muted">'+esc(b.flag)+' · '+esc(approval(active)||'Email ready')+'</p><nav>'+['Research','Contacts','Report email'].map(t=>'<button class="'+(t===tab?'selected':'')+'" data-tab="'+t+'">'+t+(t==='Contacts'?' ('+p.contacts.length+')':'')+'</button>').join('')+'</nav>'+
+ (tab==='Research'?sales(b,p):tab==='Contacts'?contacts(b,p):message(b,p));
+ el.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{tab=btn.dataset.tab;render()});
+ el.querySelectorAll('[data-copy]').forEach(btn=>btn.onclick=()=>copy(btn.dataset.copy));
+ $('policy').onchange=e=>{
+  p.policy=e.target.value;
+  if(['Do not contact','Already contacted'].includes(p.policy)){
+   for(let c of p.contacts)if(c.kind==='Email'&&c.status!=='Wrong match')state.blocked.push(lower(c.value));
+   p.history=false
+  }
+  save();render()
+ };
+ el.querySelectorAll('[data-field]').forEach(x=>x.oninput=()=>{
+  p[x.dataset.field]=x.type==='checkbox'?x.checked:x.value;
+  if(x.dataset.field==='first'&&!p.body)$('copytext').value=compare(b.id).body;
+  save();if(x.type==='checkbox')render()
+ });
+ el.querySelectorAll('[data-remove]').forEach(x=>x.onclick=()=>{
+  if(confirm('Remove this contact from the working list? Any imported original is retained.')){p.contacts.splice(+x.dataset.remove,1);p.history=false;save();render()}
+ });
+ el.querySelectorAll('[data-contact]').forEach(x=>{
+  const c=p.contacts[+x.closest('[data-idx]').dataset.idx],k=x.dataset.contact;
+  x.oninput=()=>{
+   if(k==='value'){const box=x.closest('[data-idx]');box.querySelector('select').value='Unreviewed';box.querySelector('.tools').innerHTML=''}
+   if(k==='status'&&x.value==='Primary')for(let other of p.contacts)if(other.status==='Primary')other.status='Verified';
+   if(k==='value'||k==='status'){p.history=false;if(k==='value'){c.status='Unreviewed';p.identity=false}}
+   c[k]=x.value;
+   if(k==='status'&&x.value==='Do not use'&&c.kind==='Email')state.blocked.push(lower(c.value));
+   nudge()
+  };
+  x.onchange=async()=>{await checkPrior();save();if(x.tagName==='SELECT')render();else sidebar()}
+ });
+ if($('extract')){
+  $('rowimport').onclick=()=>$('import').click();
+  $('extract').onclick=()=>{
+   modal('Review page text','<p>'+esc(b.id)+' · '+esc(b.name)+'</p><label>Source<input id="origin" placeholder="Web page or note"></label><label>Paste public contact text<textarea id="textin" rows="7"></textarea></label><div class="tools"><button id="detect">Find emails and phones</button></div><div id="detected"></div>');
+   $('detect').onclick=()=>{
+    const raw=$('textin').value,source=$('origin').value;
+    const emails=raw.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g)||[];
+    const phones=raw.match(/(?:\+?1[ .-]?)?\(?[2-9]\d{2}\)?[ .-]?\d{3}[ .-]?\d{4}(?:[ ]*(?:ext\.?|x) *\d+)?|\+\d[\d ().-]{6,}\d/gi)||[];
+    const items=[...emails.map(value=>({kind:'Email',value,source})),...phones.map(value=>({kind:'Phone',value,source}))];
+    $('detected').innerHTML=items.length?items.map((c,i)=>'<p><label><input type="checkbox" checked value="'+i+'">'+esc(c.kind+' · '+c.value)+'</label></p>').join('')+'<button class="primary" id="take">Add selected results</button>':'No recognizable contacts. You can enter any format manually.';
+    if($('take'))$('take').onclick=async()=>{
+     const chosen=Array.from($('detected').querySelectorAll('input:checked'),x=>items[+x.value]);
+     if(!chosen.length)return;
+     const item={ref:b.id,items:chosen,raw:{Reference:b.id,Source:source,routes:chosen},file:'Selected text results'};
+     state.imports.push(item);attach(item,b.id);await checkPrior();save();$('modal').close();render()
+    }
+   }
+  }
+ }
+ if($('add'))$('add').onsubmit=async e=>{
+  e.preventDefault();add(active,$('kind').value,$('value').value,$('src').value,$('label').value);await checkPrior();save();render()
+ };
+ if($('pdf')){
+  $('pdf').onclick=pdf;$('copymsg').onclick=()=>copy($('copytext').value);
+  $('reset').onclick=()=>{if(confirm('Restore the default subject and body?')){p.subject='';p.body='';save();render()}}
+ }
+}
+checkPrior().then(()=>{save();render()})
+</script></body></html>
